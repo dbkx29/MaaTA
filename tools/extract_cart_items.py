@@ -258,9 +258,12 @@ def price_value(text: str) -> float | None:
     return float(amount.replace(",", "."))
 
 
+SHOP_PREFIX = re.compile(r"^(?:淘[宝寶]|天猫|淘工厂)")
+
+
 def is_shop_line(text: str) -> bool:
     return bool(
-        re.search(r"^(?:淘宝|天猫|淘工厂)|(?:旗舰店|专营店|专卖店|店铺)[>》]?$", text)
+        SHOP_PREFIX.match(text) or re.search(r"(?:旗舰店|专营店|专卖店|店铺)[>》]?$", text)
     ) and not (price_value(text) is not None or "淘金币" in text)
 
 
@@ -367,7 +370,7 @@ def extract_page_items(
                 for r in reversed(shops)
                 if 0 < title["center_y"] - r["center_y"] < 420
                 and (
-                    r["x"] < 220 or not r["text"].startswith(("淘宝", "天猫", "淘工厂"))
+                    r["x"] < 220 or not SHOP_PREFIX.match(r["text"])
                 )
             ),
             None,
@@ -579,7 +582,7 @@ def build_outputs(
     total = round(sum(float(item["price"]) for item in items), 2)
     output: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
-        "source": "MaaTaobaoAssistant",
+        "source": "MaaTA",
         "run_id": run_id,
         "updated_at": updated_at,
         "scan_started_at": started_at,

@@ -1,5 +1,5 @@
 "use strict";
-const { cart, coins } = JSON.parse(document.querySelector("#dataset").textContent);
+const { cart, coins, bag } = JSON.parse(document.querySelector("#dataset").textContent);
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "").replace(
@@ -19,6 +19,12 @@ function time(at) {
   const d = new Date(at);
   if (!at || isNaN(d)) return "";
   return new Date(d.getTime() + 28800000).toISOString().slice(0, 19).replace("T", " ");
+}
+if (bag?.message) {
+  $("bag-result").textContent = bag.message;
+  $("bag-time").textContent = time(bag.updated_at);
+  $("bag").classList.toggle("joined", ["joined", "already_joined"].includes(bag.status));
+  $("bag").hidden = false;
 }
 const events = coins.events,
   latest = events.at(-1);
@@ -97,7 +103,7 @@ function gold(amount, note, link) {
 function header(title, at) {
   $("heading").textContent = title;
   $("time").textContent = at ? "更新于 " + time(at).slice(0, 16) : "暂无记录";
-  document.title = title + " · 淘宝小助手";
+  document.title = title + " · MaaTA";
 }
 function chart(id, points, isCoin = false) {
   const root = $(id);
@@ -405,7 +411,7 @@ function coinView() {
     .reverse()
     .map((e) => {
       const meta = [
-        e.app?.includes("Alipay") ? "支付宝" : e.app ? "淘宝" : "",
+        e.app?.includes("Alipay") ? "支付宝" : e.app ? "购物应用" : "",
         e.seconds ? e.seconds + " 秒" : "",
         e.swipes ? "下滑 " + e.swipes + " 次" : "",
         e.confirmed === false ? "未确认进度" : "",

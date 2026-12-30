@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MaaTA
+Name[zh_CN]=MaaTA
+Comment=Track cart prices, coins and group rewards on Android
+Comment[zh_CN]=记录购物车价格、淘金币和福袋组队状态
+Exec=AppRun
+Icon=maata
+Terminal=false
+Categories=Utility;
+StartupNotify=true

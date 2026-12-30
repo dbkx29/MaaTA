@@ -8,6 +8,22 @@ import sys
 from .adb import ROOT, adb_executable, configure_path
 
 
+def migrate_mxu_config(root=ROOT):
+    """MXU keys the settings file by interface name. Preserve both versions."""
+    old = root / "config/mxu-MaaTaobaoAssistant.json"
+    new = root / "config/mxu-MaaTA.json"
+    if new.exists() or not old.is_file():
+        return
+    try:
+        data = old.read_bytes()
+        if not isinstance(json.loads(data), dict):
+            return
+        with new.open("xb") as settings:
+            settings.write(data)
+    except (FileExistsError, ValueError):
+        return
+
+
 def launch():
     command = sys.argv[1] if len(sys.argv) > 1 else "all"
     if command == "--version":
@@ -28,6 +44,7 @@ def launch():
         return subprocess.run([adb_executable(), *sys.argv[2:]]).returncode
     if command == "gui":
         configure_path()
+        migrate_mxu_config()
         mxu = ROOT / ("mxu.exe" if sys.platform == "win32" else "mxu")
         if not mxu.is_file():
             raise RuntimeError(f"缺少 {mxu.name}，请使用对应系统的完整版本")

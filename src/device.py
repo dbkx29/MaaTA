@@ -82,11 +82,11 @@ class Device:
 
     def require_app(self, package=PACKAGE):
         if self.foreground() != package:
-            raise Stopped("前台应用已变化，已停止操作。请解锁手机并切回淘宝")
+            raise Stopped("前台应用已变化，已停止操作。请解锁手机并检查当前页面")
 
     def launch(self):
         if self.foreground() != PACKAGE:
-            self.run(self.controller.post_start_app(PACKAGE), "启动淘宝")
+            self.run(self.controller.post_start_app(PACKAGE), "启动购物应用")
             self.wait(2)
             for _ in range(8):
                 if self.foreground() == PACKAGE:
@@ -100,8 +100,8 @@ class Device:
         self.check()
         return job
 
-    def capture(self):
-        self.require_app()
+    def capture(self, *, package=PACKAGE):
+        self.require_app(package)
         frame = self.run(self.controller.post_screencap(), "截图").get()
         if frame is None or frame.shape[1] != 720 or frame.shape[0] < 1100:
             raise Stopped("需要竖屏，并将 Maa 截图短边设置为 720")
@@ -128,11 +128,20 @@ class Device:
             raise Stopped("请先在手机上手动登录或完成验证")
         return words
 
-    def tap(self, word: Word, *, dx=0, dy=0, delay=1.2, anchor: Word | None = None):
+    def tap(
+        self,
+        word: Word,
+        *,
+        dx=0,
+        dy=0,
+        delay=1.2,
+        anchor: Word | None = None,
+        package=PACKAGE,
+    ):
         # OCR can take several seconds. Reject stale targets if a modal appeared
         # or the task list moved between recognition and the click.
         previous = self.frame.copy()
-        self.capture()
+        self.capture(package=package)
         # Several rows can have identical buttons. Verify the title as well.
         for target in (word, anchor):
             if target is None:
@@ -146,12 +155,12 @@ class Device:
                 or np.abs(before - after).mean() > 32
             ):
                 raise Stopped(f"点击前页面已变化，取消点击「{word.text}」")
-        self.require_app()
+        self.require_app(package)
         self.run(self.controller.post_click(word.x + dx, word.y + dy), "点击")
         self.wait(delay)
 
-    def scroll(self, start: float, end: float, duration=700):
-        self.require_app()
+    def scroll(self, start: float, end: float, duration=700, *, package=PACKAGE):
+        self.require_app(package)
         self.run(
             self.controller.post_swipe(
                 360, int(self.height * start), 360, int(self.height * end), duration
@@ -167,7 +176,7 @@ class Device:
 
     def tabs(self) -> list[Word]:
         words = self.read((0, self.height - 154, 720, 154))
-        if find(words, r"购物车[0-9+]*") and find(words, "我的淘宝"):
+        if find(words, r"购物车[0-9+]*") and find(words, "我的淘[宝寶]"):
             return words
         return []
 
@@ -190,4 +199,4 @@ class Device:
                     self.back()
                     continue
             self.wait(1)
-        raise Stopped("未识别到淘宝底栏，请进入淘宝首页，关闭弹窗后重试")
+        raise Stopped("未识别到购物应用底栏，请进入首页，关闭弹窗后重试")

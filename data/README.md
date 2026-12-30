@@ -11,7 +11,7 @@ AstrBot 只需要读取 `cart_items.json`。该文件沿用版本 4 的有价商
 ```json
 {
   "schema_version": 4,
-  "source": "MaaTaobaoAssistant",
+  "source": "MaaTA",
   "run_id": "20261230080000",
   "scan_started_at": "2026-12-30T08:00:00+00:00",
   "updated_at": "2026-12-30T08:00:30+00:00",
@@ -57,3 +57,7 @@ AstrBot 只需要读取 `cart_items.json`。该文件沿用版本 4 的有价商
 - `visits` 记录发起的访问，包含任务标题、计划停留秒数、前台应用、前后余额和进度确认情况，需滑动时也记录滑动次数。`confirmed` 以返回后的进度、奖励按钮或余额变化判断。
 - `claimed` 记录手动领取按钮已处理的奖励。自动到账的浏览奖励可能只反映在余额变化中。
 - `balance_before`、`balance_after` 为页面显示的余额，未识别到时为 `null`。两者均有值时输出 `balance_change`，表示余额净变化。
+
+## 百亿补贴福袋
+
+`lucky_bag.json` 记录最近一次非预览任务的开始时间 `started_at`、更新时间 `updated_at`、状态 `status` 和说明 `message`。状态为 `joined` 时已识别到组队成功，`already_joined` 表示本轮已经参与，`stopped` 表示任务停止或结果尚未确认。组队结果不代表领奖结果。此文件不保存福袋码、剪贴板内容或截图。

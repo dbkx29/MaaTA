@@ -18,7 +18,6 @@ import time
 import unittest
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = PROJECT_ROOT / "tools" / "extract_cart_items.py"
 
@@ -208,7 +207,7 @@ class ExtractCartItemsTest(unittest.TestCase):
             handle.write(reco_miss_line("CartLoopOCR", 42))
             handle.write(reco_line("CartLoopOCR", 43, PAGE_TWO))
         self.invoke()
-        output = self.read_output()
+        self.assertEqual(self.read_output()["page_count"], 2)
         self.assertEqual([page["page"] for page in self.read_debug()["pages"]], [1, 2])
 
     def test_repeated_page_stops_the_scan(self) -> None:
@@ -246,7 +245,7 @@ class ExtractCartItemsTest(unittest.TestCase):
             handle.write(reco_line("CartItemOCR_2", 30, PAGE_TWO))
             handle.write(reco_line("CartItemOCR_1", 31, PAGE_ONE))
         self.invoke()
-        output = self.read_output()
+        self.assertEqual(self.read_output()["page_count"], 2)
         self.assertEqual([page["page"] for page in self.read_debug()["pages"]], [1, 2])
 
 

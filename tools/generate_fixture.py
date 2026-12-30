@@ -4,7 +4,6 @@ import struct
 import zlib
 from pathlib import Path
 
-
 WIDTH = 720
 HEIGHT = 1280
 

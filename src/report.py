@@ -132,7 +132,14 @@ def coin_data(folder):
 def render(root=ROOT):
     folder = root / "data"
     folder.mkdir(parents=True, exist_ok=True)
-    payload = {"cart": cart_data(folder), "coins": coin_data(folder)}
+    bag = _read(folder / "lucky_bag.json")
+    payload = {
+        "cart": cart_data(folder),
+        "coins": coin_data(folder),
+        "bag": {k: bag.get(k) for k in ("status", "message", "updated_at")}
+        if isinstance(bag, dict)
+        else {},
+    }
     page = (ASSETS / "index.html").read_text(encoding="utf-8")
     page = page.replace(
         "/* STYLE */", (ASSETS / "style.css").read_text(encoding="utf-8")
@@ -176,7 +183,7 @@ def show(open_browser=True):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="生成并打开本地购物车和淘金币看板")
+    parser = argparse.ArgumentParser(description="生成并打开 MaaTA 本地看板")
     parser.add_argument("--no-open", action="store_true", help="只生成 HTML 文件")
     args = parser.parse_args()
     show(open_browser=not args.no_open)

@@ -9,7 +9,6 @@ from maa.resource import Resource
 from maa.tasker import Tasker
 from maa.toolkit import Toolkit
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RECORDING_PATH = PROJECT_ROOT / "tests" / "fixtures" / "recordings" / "hello.jsonl"
 RESOURCE_DIR = PROJECT_ROOT / "resource"

@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = "MaaTaobaoAssistant-windows-x64"
+APP = "MaaTA-windows-x64"
 
 
 def dependencies(cache, platform="windows"):

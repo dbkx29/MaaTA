@@ -147,7 +147,7 @@ def center(ui: Device) -> list[Word]:
         if find(words, PANEL):
             return words
         if not left_redirect and alipay_redirect(words):
-            print("返回淘宝后检测到支付宝跳转页，返回金币任务面板", flush=True)
+            print("检测到支付宝跳转页，返回金币任务面板", flush=True)
             ui.back()
             left_redirect = True
             continue
@@ -166,7 +166,7 @@ def center(ui: Device) -> list[Word]:
             if not shortcut:
                 home = find(tabs, "首页|淘")
                 if not home:
-                    raise Stopped("未找到淘宝首页入口")
+                    raise Stopped("未找到购物应用首页入口")
                 ui.tap(home, dy=-37 if home.text == "首页" else 0)
                 continue
             word, dx = shortcut
@@ -296,7 +296,7 @@ def external_visit(ui: Device, task: Row, visit: dict):
         app = ui.foreground()
         if app == ALIPAY:
             visit["app"] = app
-            print("已进入支付宝，等待后返回淘宝", flush=True)
+            print("已进入支付宝，等待后返回金币页", flush=True)
             ui.wait(task.seconds)
             if ui.foreground() == ALIPAY:
                 ui.back(ALIPAY)

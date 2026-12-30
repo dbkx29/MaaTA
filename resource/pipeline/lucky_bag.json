@@ -1,0 +1,13 @@
+{
+  "LuckyBag": {
+    "action": "Custom",
+    "custom_action": "JoinLuckyBag",
+    "custom_action_param": { "preview": false }
+  },
+  "LuckyBagOCR": {
+    "recognition": "OCR",
+    "model": "ppocr_v6/small",
+    "threshold": 0.5,
+    "order_by": "Vertical"
+  }
+}

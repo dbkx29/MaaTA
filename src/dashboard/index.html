@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
     />
-    <title>淘宝小助手 · 本地看板</title>
+    <title>MaaTA · 本地看板</title>
     <style>
       /* STYLE */
     </style>
@@ -102,7 +102,7 @@
               stroke-linejoin="round"
               stroke-linecap="round"
             /></svg
-          >淘宝小助手
+          >MaaTA
         </div>
         <nav>
           <a href="#cart" id="navcart"
@@ -127,9 +127,14 @@
         </button>
       </div>
       <section id="stats" class="stats"></section>
+      <aside id="bag" class="bag" hidden>
+        <strong><svg class="icon" aria-hidden="true"><use href="#ico-box" /></svg>百亿补贴 · 福袋组队</strong>
+        <span id="bag-result"></span>
+        <time id="bag-time"></time>
+      </aside>
       <div id="content"></div>
       <footer>
-        仅保存在本机<span>·</span>数据来自淘宝页面识别<span>·</span>标价合计不含结算优惠和数量倍数
+        仅保存在本机<span>·</span>数据来自手机页面识别<span>·</span>标价合计不含结算优惠和数量倍数
       </footer>
     </main>
     <dialog id="modal">

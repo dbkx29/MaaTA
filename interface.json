@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/interface.schema.json",
   "interface_version": 2,
-  "name": "MaaTaobaoAssistant",
-  "label": "淘宝小助手",
-  "version": "0.2.0",
+  "name": "MaaTA",
+  "label": "MaaTA",
+  "version": "0.3.0",
   "controller": [
     {
       "name": "Android",
@@ -14,7 +14,7 @@
   "resource": [
     {
       "name": "MainResource",
-      "label": "淘宝简体中文",
+      "label": "简体中文",
       "path": ["resource"]
     }
   ],
@@ -25,10 +25,10 @@
   "task": [
     {
       "name": "Initialization Settings",
-      "label": "启动淘宝",
+      "label": "启动购物应用",
       "entry": "InitializeSettings",
       "default_check": true,
-      "description": "打开淘宝并确认首页底栏。请提前解锁并登录。",
+      "description": "打开购物应用并确认首页底栏。请提前解锁并登录。",
       "controller": ["Android"]
     },
     {
@@ -44,7 +44,7 @@
       "label": "签到领淘金币",
       "entry": "CoinSignIn",
       "default_check": true,
-      "description": "从淘宝首页进入领淘金币，领取当天签到奖励。已签到时跳过。",
+      "description": "从首页进入领淘金币，领取当天签到奖励。已签到时跳过。",
       "controller": ["Android"]
     },
     {
@@ -56,11 +56,19 @@
       "controller": ["Android"]
     },
     {
+      "name": "Lucky Bag",
+      "label": "百亿补贴 · 加入抽福袋",
+      "entry": "LuckyBag",
+      "default_check": false,
+      "description": "在手机 Chrome 打开闪助力，领取一个可用福袋码，跳转拼多多参与免费组队。每次只尝试一次，遇到验证、分享、授权或付费提示时停止。请提前登录。",
+      "controller": ["Android"]
+    },
+    {
       "name": "View Report",
-      "label": "查看价格与金币看板",
+      "label": "查看本地看板",
       "entry": "ViewReport",
       "default_check": false,
-      "description": "在电脑浏览器中打开本地结果页，查看商品价格走势和金币明细。建议放在任务列表末尾。也可以直接打开 data/dashboard.html。",
+      "description": "在电脑浏览器中打开本地结果页，查看商品价格、金币明细和福袋进度。建议放在任务列表末尾。也可以直接打开 data/dashboard.html。",
       "controller": ["Android"]
     }
   ]

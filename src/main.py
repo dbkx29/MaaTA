@@ -23,6 +23,7 @@ TASKS = {
     "coins": ["CoinSignIn", "CoinTasks"],
     "sign": ["CoinSignIn"],
     "tasks": ["CoinTasks"],
+    "pdd": ["LuckyBag"],
     "init": ["InitializeSettings"],
 }
 
@@ -47,7 +48,9 @@ def select_device(serial: str | None) -> tuple[str, str]:
     return adb, serial
 
 
-def run(task: str, serial: str | None, max_tasks: int | None = None) -> int:
+def run(
+    task: str, serial: str | None, max_tasks: int | None = None, *, preview=False
+) -> int:
     adb, address = select_device(serial)
     Tasker.set_stdout_level(LoggingLevelEnum.Error)
     Tasker.set_log_dir(ROOT / "debug/cli")
@@ -72,6 +75,8 @@ def run(task: str, serial: str | None, max_tasks: int | None = None) -> int:
             override = {}
             if entry == "CoinTasks" and max_tasks is not None:
                 override[entry] = {"custom_action_param": {"max_tasks": max_tasks}}
+            if entry == "LuckyBag" and preview:
+                override[entry] = {"custom_action_param": {"preview": True}}
             job = tasker.post_task(entry, override)
             if job.job_id <= 0:
                 raise Stopped(f"无法提交 {entry}，请检查资源和任务名")
@@ -87,7 +92,7 @@ def run(task: str, serial: str | None, max_tasks: int | None = None) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="淘宝购物车记价、淘金币签到和浏览任务",
+        description="MaaTA · 购物车记价、淘金币和百亿补贴福袋",
         epilog="gui 打开 MXU，report 查看本地看板，adb devices 列出设备，self-test 离线自检。",
     )
     parser.add_argument(
@@ -95,7 +100,12 @@ def main() -> int:
         nargs="?",
         choices=TASKS,
         default="all",
-        help="默认全部执行，cart 仅记价，coins 签到并做任务，sign 仅签到，tasks 仅做任务",
+        help="默认 all 记录购物车并完成金币任务。pdd 单独参与一次福袋组队",
+    )
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="仅用于 pdd，检查福袋入口，不领码、不加入",
     )
     parser.add_argument("--serial", help="adb devices 中的设备序列号")
     parser.add_argument(
@@ -105,13 +115,15 @@ def main() -> int:
         help="本轮最多访问 0 到 20 次，0 表示只领取现有奖励",
     )
     args = parser.parse_args()
+    if args.preview and args.task != "pdd":
+        parser.error("--preview 仅适用于 pdd")
     if args.max_tasks is not None:
         if "CoinTasks" not in TASKS[args.task]:
             parser.error("--max-tasks 仅适用于 all、coins、tasks")
         if not 0 <= args.max_tasks <= 20:
             parser.error("--max-tasks 需在 0 到 20 之间")
     try:
-        return run(args.task, args.serial, args.max_tasks)
+        return run(args.task, args.serial, args.max_tasks, preview=args.preview)
     except (subprocess.SubprocessError, OSError, RuntimeError) as exc:
         print(exc, file=sys.stderr)
         return 1

@@ -91,7 +91,7 @@ class CoinTest(unittest.TestCase):
         )
         for title, sub in [
             ("订阅店铺", "浏览5秒"),
-            ("淘宝闪购", "下单最高+1000,浏览5秒+20"),
+            ("限时闪购", "下单最高+1000,浏览5秒+20"),
             ("发评价得金币", "浏览5秒"),
             ("拍立淘逛宝贝", "浏览5秒"),
             ("邀请好友", "点击去逛"),
@@ -264,7 +264,9 @@ class CoinTest(unittest.TestCase):
         device = Device(context)
         device.frame = np.zeros((1600, 720, 3), dtype=np.uint8)
         with (
-            patch.object(device, "capture", side_effect=lambda: device.frame.fill(255)),
+            patch.object(
+                device, "capture", side_effect=lambda *, package: device.frame.fill(255)
+            ),
             self.assertRaises(Stopped),
         ):
             device.tap(word("去完成", 580, 675))
@@ -280,7 +282,7 @@ class CoinTest(unittest.TestCase):
             patch.object(
                 device,
                 "capture",
-                side_effect=lambda: device.frame[529:555, 153:478].fill(255),
+                side_effect=lambda *, package: device.frame[529:555, 153:478].fill(255),
             ),
             self.assertRaises(Stopped),
         ):

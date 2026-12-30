@@ -23,7 +23,7 @@ else:
 ROOT = win.ROOT
 PACK = ROOT / "packaging"
 VERSION = json.loads((ROOT / "interface.json").read_text(encoding="utf-8"))["version"]
-NAME = f"MaaTaobaoAssistant-v{VERSION}"
+NAME = f"MaaTA-v{VERSION}"
 
 
 def windows(work, cache, target):
@@ -98,9 +98,9 @@ def linux(work, cache, target):
     app = directory / "app"
     win.stage_project(app, "linux")
     linux_runtime(work, app, cache)
-    for name in ("AppRun", "maataobaoassistant.desktop", "maataobaoassistant.svg"):
+    for name in ("AppRun", "maata.desktop", "maata.svg"):
         shutil.copy2(PACK / name, directory / name)
-    (directory / ".DirIcon").symlink_to("maataobaoassistant.svg")
+    (directory / ".DirIcon").symlink_to("maata.svg")
     fingerprint = hashlib.sha256()
     for p in sorted(directory.rglob("*")):
         fingerprint.update(p.relative_to(directory).as_posix().encode())

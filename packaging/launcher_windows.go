@@ -115,7 +115,14 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	root := filepath.Join(base, "MaaTaobaoAssistant")
+	root := filepath.Join(base, "MaaTA")
+	// Reuse v0.2 data and settings without moving user files.
+	if _, err := os.Stat(root); os.IsNotExist(err) {
+		legacy := filepath.Join(base, "MaaTaobaoAssistant")
+		if data, err := os.Stat(filepath.Join(legacy, "data")); err == nil && data.IsDir() {
+			root = legacy
+		}
+	}
 	if err = prepare(root); err != nil {
 		return err
 	}
@@ -149,7 +156,7 @@ func main() {
 			}
 		} else {
 			msg, _ := syscall.UTF16PtrFromString("启动失败。请关闭已有实例，确认用户目录可写并已安装 WebView2。\n\n" + err.Error())
-			title, _ := syscall.UTF16PtrFromString("MaaTaobaoAssistant")
+			title, _ := syscall.UTF16PtrFromString("MaaTA")
 			syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(msg)), uintptr(unsafe.Pointer(title)), 0x10)
 		}
 		os.Exit(1)

@@ -1,1 +1,1 @@
-"""MaaTaobaoAssistant."""
+"""MaaTA."""

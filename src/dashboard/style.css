@@ -82,6 +82,33 @@ button:disabled {
   width: min(1300px, 92%);
   margin: auto;
 }
+.bag:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin-bottom: var(--gap);
+  padding: 14px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.bag strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bag .icon {
+  color: var(--hot);
+}
+.bag.joined span {
+  color: var(--green);
+}
+.bag time {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
 header {
   background: #fff;
   border-bottom: 1px solid var(--edge);

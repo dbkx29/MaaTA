@@ -4,7 +4,12 @@ umask 077
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 base=$(printenv XDG_DATA_HOME || true)
 case "$base" in /*) ;; *) base="$HOME/.local/share" ;; esac
-base="$base/MaaTaobaoAssistant"
+# Reuse v0.2 data and settings without moving user files.
+if [ ! -d "$base/MaaTA" ] && [ -d "$base/MaaTaobaoAssistant/data" ]; then
+    base="$base/MaaTaobaoAssistant"
+else
+    base="$base/MaaTA"
+fi
 app="$base/app-$(cat "$here/build-id")"
 # MXU and the Android server need stable writable paths after FUSE unmounts.
 if [ ! -f "$app/.ready" ]; then

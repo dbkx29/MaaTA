@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MaaTaobaoAssistant
+Name[zh_CN]=淘宝小助手
+Comment=Track cart prices and coin rewards on Android
+Comment[zh_CN]=记录安卓淘宝购物车价格和淘金币
+Exec=AppRun
+Icon=maataobaoassistant
+Terminal=false
+Categories=Utility;
+StartupNotify=true

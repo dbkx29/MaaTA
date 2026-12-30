@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+umask 077
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+base=$(printenv XDG_DATA_HOME || true)
+case "$base" in /*) ;; *) base="$HOME/.local/share" ;; esac
+base="$base/MaaTaobaoAssistant"
+app="$base/app-$(cat "$here/build-id")"
+# MXU and the Android server need stable writable paths after FUSE unmounts.
+if [ ! -f "$app/.ready" ]; then
+    mkdir -p "$base"
+    staging=$(mktemp -d "$base/.install.XXXXXXXX")
+    trap 'rm -rf -- "$staging"' EXIT
+    cp -a --no-preserve=ownership "$here/app/." "$staging/"
+    for name in data config debug cache; do
+        mkdir -p "$base/$name"
+        ln -s "../$name" "$staging/$name"
+    done
+    touch "$staging/.ready"
+    mv -T "$staging" "$app" 2>/dev/null || test -f "$app/.ready"
+    rm -rf -- "$staging"
+    trap - EXIT
+fi
+cd "$app"
+unset PYTHONHOME PYTHONPATH APPDIR APPIMAGE
+export PYTHONNOUSERSITE=1 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
+export MAAFW_BINARY_PATH="$app/maafw"
+export WEBKIT_DISABLE_DMABUF_RENDERER=1
+if [ "$#" -eq 0 ]; then set -- gui; fi
+exec "$app/runtime/bin/python3" -u -m src "$@"

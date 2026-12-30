@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+run text eol=lf
+packaging/AppRun text eol=lf
+*.onnx binary
+*.png binary
+resource/model/ocr/**/keys.txt -text

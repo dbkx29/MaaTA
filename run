@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+case "$0" in
+    */*) cd "${0%/*}" ;;
+esac
+if [ -x .venv/bin/python ]; then
+    exec .venv/bin/python -u -m src "$@"
+fi
+case "${1:-}" in
+    gui|adb|report|--version) exec python3 -u -m src "$@" ;;
+esac
+echo "请先运行 python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt" >&2
+exit 1

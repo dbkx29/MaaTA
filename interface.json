@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/interface.schema.json",
+  "interface_version": 2,
+  "name": "MaaTaobaoAssistant",
+  "label": "淘宝小助手",
+  "version": "0.2.0",
+  "controller": [
+    {
+      "name": "Android",
+      "label": "安卓手机",
+      "type": "Adb"
+    }
+  ],
+  "resource": [
+    {
+      "name": "MainResource",
+      "label": "淘宝简体中文",
+      "path": ["resource"]
+    }
+  ],
+  "agent": {
+    "child_exec": "./.venv/bin/python",
+    "child_args": ["-u", "-m", "src.agent"]
+  },
+  "task": [
+    {
+      "name": "Initialization Settings",
+      "label": "启动淘宝",
+      "entry": "InitializeSettings",
+      "default_check": true,
+      "description": "打开淘宝并确认首页底栏。请提前解锁并登录。",
+      "controller": ["Android"]
+    },
+    {
+      "name": "Cart Recognition",
+      "label": "记录购物车价格",
+      "entry": "CartRecognition",
+      "default_check": true,
+      "description": "按页识别名称、规格、店铺和显示价格。缺货和失效商品单列。核对后更新 data/cart_items.json 并追加价格历史。",
+      "controller": ["Android"]
+    },
+    {
+      "name": "Coin Sign In",
+      "label": "签到领淘金币",
+      "entry": "CoinSignIn",
+      "default_check": true,
+      "description": "从淘宝首页进入领淘金币，领取当天签到奖励。已签到时跳过。",
+      "controller": ["Android"]
+    },
+    {
+      "name": "Coin Tasks",
+      "label": "做浏览任务领淘金币",
+      "entry": "CoinTasks",
+      "default_check": true,
+      "description": "领取已有奖励和累计奖励，按要求计时、下滑浏览，返回核对进度。指定支付宝任务仅等待并返回。默认每轮最多访问 5 次。",
+      "controller": ["Android"]
+    },
+    {
+      "name": "View Report",
+      "label": "查看价格与金币看板",
+      "entry": "ViewReport",
+      "default_check": false,
+      "description": "在电脑浏览器中打开本地结果页，查看商品价格走势和金币明细。建议放在任务列表末尾。也可以直接打开 data/dashboard.html。",
+      "controller": ["Android"]
+    }
+  ]
+}

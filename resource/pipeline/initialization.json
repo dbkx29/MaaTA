@@ -1,0 +1,16 @@
+{
+  "InitializeSettings": {
+    "action": "Custom",
+    "custom_action": "TaobaoInit"
+  },
+  "ViewReport": {
+    "action": "Custom",
+    "custom_action": "OpenReport"
+  },
+  "TaobaoOCR": {
+    "recognition": "OCR",
+    "model": "ppocr_v6/small",
+    "threshold": 0.60,
+    "order_by": "Vertical"
+  }
+}

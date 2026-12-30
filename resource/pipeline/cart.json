@@ -1,0 +1,13 @@
+{
+  "CartRecognition": {
+    "action": "Custom",
+    "custom_action": "ScanCart",
+    "custom_action_param": { "max_pages": 30 }
+  },
+  "CartLoopOCR": {
+    "recognition": "OCR",
+    "model": "ppocr_v6/small",
+    "threshold": 0.45,
+    "order_by": "Vertical"
+  }
+}

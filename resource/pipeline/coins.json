@@ -1,0 +1,11 @@
+{
+  "CoinSignIn": {
+    "action": "Custom",
+    "custom_action": "CollectCoins"
+  },
+  "CoinTasks": {
+    "action": "Custom",
+    "custom_action": "BrowseForCoins",
+    "custom_action_param": { "max_tasks": 5 }
+  }
+}

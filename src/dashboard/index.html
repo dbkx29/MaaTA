@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>淘宝小助手 · 本地看板</title>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="ico-cart" viewBox="0 0 24 24">
+          <path d="M2 3h3l3 13h11l3-9H6" />
+          <circle cx="10" cy="20" r="1" />
+          <circle cx="18" cy="20" r="1" />
+        </symbol>
+        <symbol id="ico-coin" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 8h6m-3 0v8m-2 0h4" />
+        </symbol>
+        <symbol id="ico-refresh" viewBox="0 0 24 24">
+          <path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-14-3m-2 7a8 8 0 0 0 14 3" />
+        </symbol>
+        <symbol id="ico-down" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+        </symbol>
+        <symbol id="ico-search" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </symbol>
+        <symbol id="ico-sort" viewBox="0 0 24 24"><path d="M7 20V4l-4 4m14-4v16l4-4" /></symbol>
+        <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+        <symbol id="ico-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="ico-plot" viewBox="0 0 24 24"><path d="M3 3v17h18M6 15l5-6 4 3 6-8" /></symbol>
+        <symbol id="ico-box" viewBox="0 0 24 24">
+          <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 4.5l9 5" />
+        </symbol>
+        <symbol id="ico-tag" viewBox="0 0 24 24">
+          <path d="M3 3h9l10 10-9 9L3 12z" />
+          <circle cx="8" cy="8" r="1.2" />
+        </symbol>
+        <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+        <linearGradient id="rim" x1="0" x2=".2" y1="0" y2="1">
+          <stop stop-color="#fffbb2" />
+          <stop offset=".44" stop-color="#ffa912" />
+          <stop offset="1" stop-color="#ec7607" />
+        </linearGradient>
+        <linearGradient id="gold" x2=".5" y2="1">
+          <stop stop-color="#fff5a1" />
+          <stop offset=".5" stop-color="#ffce37" />
+          <stop offset="1" stop-color="#ffa007" />
+        </linearGradient>
+        <symbol id="ico-treasure" viewBox="0 0 170 130">
+          <ellipse cx="99" cy="115" rx="61" ry="9" fill="#f79c16" opacity=".18" />
+          <g transform="translate(91 83) rotate(9)">
+            <ellipse cy="11" rx="51" ry="19" fill="#ef8405" />
+            <path d="M-51 0v11c0 25 102 25 102 0V0" fill="url(#rim)" />
+            <ellipse rx="51" ry="19" fill="url(#gold)" stroke="#fff1a6" stroke-width="3" />
+          </g>
+          <g transform="translate(106 58) rotate(24)">
+            <ellipse cx="4" cy="6" rx="43" ry="48" fill="#ed8006" />
+            <ellipse rx="43" ry="48" fill="url(#gold)" stroke="#fff4a8" stroke-width="3" />
+            <ellipse rx="35" ry="39" fill="url(#rim)" />
+            <ellipse cy="2" rx="34" ry="37" fill="url(#gold)" />
+            <path d="M-17-17h34V-7H6v29H-5V-7h-12z" fill="#e78506" />
+            <path d="M-17-19h34v10H6v29H-5V-9h-12z" fill="#fff4ad" />
+          </g>
+          <g transform="translate(49 88) rotate(-26)">
+            <ellipse cx="2" cy="4" rx="26" ry="29" fill="#ea7902" />
+            <ellipse rx="26" ry="29" stroke="#fff3ae" stroke-width="2" fill="url(#gold)" />
+            <ellipse rx="21" ry="23" fill="url(#rim)" />
+            <path d="M-10-11h20v6H3v17h-6V-5h-7z" fill="#fff4ad" />
+          </g>
+          <path
+            fill="#ffb312"
+            d="M35 19q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13m119 53q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#fc591f" />
+            <path d="M12 13V11a6 6 0 0 1 12 0v2" fill="none" stroke="white" stroke-width="2.5" />
+            <path d="M8 12h20l1 14a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" fill="white" />
+            <path
+              d="m12 23 3-6 3 5 3-5 3 6"
+              stroke="#fb5b20"
+              fill="none"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            /></svg
+          >淘宝小助手
+        </div>
+        <nav>
+          <a href="#cart" id="navcart"
+            ><svg class="icon"><use href="#ico-cart" /></svg>购物车</a
+          ><a href="#coins" id="navcoins"
+            ><svg class="icon"><use href="#ico-coin" /></svg>淘金币</a
+          >
+        </nav>
+        <div class="stamp">
+          <span id="time"></span
+          ><button class="square" id="reload" title="刷新本地记录" aria-label="刷新本地记录">
+            <svg class="icon"><use href="#ico-refresh" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1 id="heading"></h1>
+        <button class="export" id="export">
+          <svg class="icon"><use href="#ico-down" /></svg>导出明细
+        </button>
+      </div>
+      <section id="stats" class="stats"></section>
+      <div id="content"></div>
+      <footer>
+        仅保存在本机<span>·</span>数据来自淘宝页面识别<span>·</span>标价合计不含结算优惠和数量倍数
+      </footer>
+    </main>
+    <dialog id="modal">
+      <button id="close" class="square" aria-label="关闭">
+        <svg class="icon"><use href="#ico-close" /></svg>
+      </button>
+      <div id="sheet"></div>
+    </dialog>
+    <script id="dataset" type="application/json">
+      <!-- DATA -->
+    </script>
+    <script>
+      /* SCRIPT */
+    </script>
+  </body>
+</html>

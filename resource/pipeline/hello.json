@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "HelloTask": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": ["HelloFinished"],
+    "attach": {
+      "purpose": "Legacy replay smoke-test entry"
+    }
+  },
+  "HelloFinished": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "attach": {
+      "purpose": "Legacy replay smoke-test terminal node"
+    }
+  }
+}
